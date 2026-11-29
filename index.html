@@ -180,6 +180,57 @@
     #glCanvas { cursor: grab; }
     #glCanvas:active { cursor: grabbing; }
 
+    /* 画面右上角极简竖排机甲色块条 */
+    .paint-dock {
+      position: absolute;
+      top: 48px;
+      right: 12px;
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 7px 9px;
+      border-radius: 8px;
+      background: rgba(250, 249, 247, 0.86);
+      border: 1px solid rgba(210, 206, 197, 0.9);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .paint-dock-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      color: var(--ink-sub);
+      letter-spacing: 0.02em;
+      max-width: 44px;
+    }
+    .swatch-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .swatch-btn {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      position: relative;
+      transition: transform 130ms ease, box-shadow 130ms ease;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55), 0 1px 3px rgba(0, 0, 0, 0.15);
+      user-select: none;
+    }
+    .swatch-btn:hover { transform: scale(1.14); }
+    .swatch-btn.is-active {
+      transform: scale(1.12);
+      border-color: rgba(0, 0, 0, 0.35);
+      box-shadow: 0 0 0 2px #FAF9F7, 0 0 0 3.5px #15171C, inset 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
     .sidebar-scroll { height: calc(100vh - 118px); overflow-y: auto; padding-right: 2px; }
     .sidebar-scroll::-webkit-scrollbar { width: 6px; }
     .sidebar-scroll::-webkit-scrollbar-thumb { background: #C8C3B8; border-radius: 3px; }
@@ -227,8 +278,7 @@
 
       <div class="inline-flex rounded overflow-hidden border" style="border-color: var(--paper-line);">
         <button data-shade="hlr" class="shade-btn pill-btn btn-flat">工程墨线</button>
-        <button data-shade="studio" class="shade-btn pill-btn btn-flat active-violet">紫晶棚拍</button>
-        <button data-shade="olive" class="shade-btn pill-btn btn-flat">军工绿甲</button>
+        <button data-shade="studio" class="shade-btn pill-btn btn-flat active-violet">棚拍 PBR</button>
         <button data-shade="field" class="shade-btn pill-btn btn-flat">野战地形</button>
       </div>
 
@@ -273,6 +323,20 @@
               左键旋转 · 右键/Shift平移 · 滚轮缩放 · M键音效 · 空格跌落
             </span>
             <button id="btnFullStage" class="pill-btn btn-xs" style="background: rgba(250,249,247,0.94);">全屏视图 ⤢</button>
+          </div>
+        </div>
+
+        <!-- 画面右上角：极简竖排 7 色块机甲配色切换 -->
+        <div id="paintDock" class="paint-dock">
+          <div class="paint-dock-title">请选择机甲颜色</div>
+          <div class="swatch-list">
+            <button data-paint="amethyst" class="swatch-btn is-active" title="紫晶电镀" aria-label="紫晶电镀" style="background: linear-gradient(135deg,#A855F7,#4C1D95);"></button>
+            <button data-paint="obsidian" class="swatch-btn" title="曜石黑漆" aria-label="曜石黑漆" style="background: linear-gradient(135deg,#3F3F46,#09090B);"></button>
+            <button data-paint="crimson"  class="swatch-btn" title="电镀绯红" aria-label="电镀绯红" style="background: linear-gradient(135deg,#EF4444,#7F1D1D);"></button>
+            <button data-paint="titanium" class="swatch-btn" title="航空钛银" aria-label="航空钛银" style="background: linear-gradient(135deg,#F8FAFC,#64748B);"></button>
+            <button data-paint="gold"     class="swatch-btn" title="黑金战甲" aria-label="黑金战甲" style="background: linear-gradient(135deg,#FBBF24,#78350F);"></button>
+            <button data-paint="cobalt"   class="swatch-btn" title="深海钴蓝" aria-label="深海钴蓝" style="background: linear-gradient(135deg,#3B82F6,#1E3A8A);"></button>
+            <button data-paint="olive"    class="swatch-btn" title="军工橄榄绿" aria-label="军工橄榄绿" style="background: linear-gradient(135deg,#65A30D,#365314);"></button>
           </div>
         </div>
 
@@ -371,7 +435,7 @@
               <div class="flex items-center justify-between">
                 <span>机身速度: <strong id="telBodySpd" style="color: #C4B5FD;">0.0 m/s</strong></span>
                 <span>尾刺线速: <strong id="telSpearSpd" style="color: #FDBA74;">0.0 m/s</strong></span>
-                <span id="telActionTag" class="px-15 py-05 rounded font-bold" style="background: #2E1D4A; color: #D8B4FE;">战斗警戒</span>
+                <span id="telActionTag" class="px-15 py-05 rounded font-bold" style="background: #2E1D4A; color: #D8B4FE;">八足行进</span>
               </div>
               <div class="grid grid-cols-4 gap-2">
                 <div>关节 <span id="barQddVal" class="float-right" style="color:#C4B5FD;">14%</span><div class="h-1 mt-05 rounded bg-bar-dark overflow-hidden"><div id="barQdd" class="h-full" style="width:14%;background:#8B5CF6;"></div></div></div>
@@ -455,7 +519,7 @@
             <span class="w-2 h-2 rounded-full" style="background: var(--cad-cyan);"></span>
             <span>关节运动学与机械动作控制</span>
           </div>
-          <span id="poseBadge" class="badge-tag" style="background: #E0F2FE; color: #0369A1;">战斗警戒</span>
+          <span id="poseBadge" class="badge-tag" style="background: #E0F2FE; color: #0369A1;">八足行进</span>
         </div>
 
         <div class="p-25 space-y-25 font-mono-cad text-xs10">
@@ -464,10 +528,10 @@
           </button>
 
           <div class="grid grid-cols-3 gap-1">
-            <button data-pose="combat" class="pose-btn pill-btn btn-compact active-dark">战斗警戒</button>
+            <button data-pose="combat" class="pose-btn pill-btn btn-compact">战斗警戒</button>
             <button data-pose="strike" class="pose-btn pill-btn btn-compact">210° 甩尾</button>
             <button data-pose="breach" class="pose-btn pill-btn btn-compact">巨螯剪咬</button>
-            <button data-pose="walk" class="pose-btn pill-btn btn-compact">八足行进</button>
+            <button data-pose="walk" class="pose-btn pill-btn btn-compact active-dark">八足行进</button>
             <button data-pose="crouch" class="pose-btn pill-btn btn-compact">低姿潜伏</button>
             <button data-pose="patrol" class="pose-btn pill-btn btn-compact">折叠巡航</button>
           </div>
@@ -800,34 +864,60 @@
     return buildMeshData(P,N,I);
   }
 
-  // 2e. 深弯弧形精钢弯钩 / 巨螯弯刃 / 利爪（带菱形刀脊，外向逆时针！）
-  function createCurvedFang(bendZ = 0.34, segs = 12, radial = 8, sharpBlade = false) {
+  // 2e. 锻造级平滑曲面精钢弯钩 / 巨螯弯刃 / 利爪（平滑弧面法线 + 锐利冷钢刃脊，反射连续丝滑金属高光带！）
+  function createCurvedFang(bendZ = 0.34, segs = 16, radial = 12, sharpBlade = false) {
     const P=[], N=[], I=[];
     const rings = [];
     for (let i = 0; i <= segs; i++) {
       const t = i / segs, y = -0.5 + t;
       const cz = bendZ * (t * t - 0.35);
-      const radX = Math.max(0.010, (sharpBlade ? 0.30 : 0.42) * Math.pow(1 - t, 0.72));
-      const radZ = Math.max(0.012, (sharpBlade ? 0.56 : 0.48) * Math.pow(1 - t, 0.65));
+      const radX = Math.max(0.008, (sharpBlade ? 0.28 : 0.42) * Math.pow(1 - t, 0.72));
+      const radZ = Math.max(0.010, (sharpBlade ? 0.56 : 0.48) * Math.pow(1 - t, 0.65));
       const ring = [];
       for (let j = 0; j < radial; j++) {
         const a = (j / radial) * Math.PI * 2;
-        const ridge = (j === 2 || j === 6) ? (sharpBlade ? 1.28 : 1.14) : 1.0;
-        ring.push([Math.cos(a) * radX, y, cz + Math.sin(a) * radZ * ridge]);
+        const ca = Math.cos(a), sa = Math.sin(a);
+        // 刀背与刀刃双菱形锐脊（产生极锋利的刀口高光分界线！）
+        const edgePinch = sharpBlade ? (1.0 + 0.32 * Math.pow(Math.abs(sa), 4)) : (1.0 + 0.14 * Math.pow(Math.abs(sa), 3));
+        ring.push([ca * radX, y, cz + sa * radZ * edgePinch]);
       }
       rings.push(ring);
     }
-    for (let i = 0; i < segs; i++) for (let j = 0; j < radial; j++) {
-      const jn = (j + 1) % radial;
-      pushQuad(P, N, I, rings[i][j], rings[i+1][j], rings[i+1][jn], rings[i][jn]);
+
+    // 侧壁使用平滑插值法线（但在刀背/刀刃处保留微棱），让弯曲钢爪呈现真正的液态金属拉丝反光！
+    const base = P.length / 3;
+    for (let i = 0; i <= segs; i++) {
+      const iP = Math.max(0, i - 1), iN = Math.min(segs, i + 1);
+      for (let j = 0; j < radial; j++) {
+        const p = rings[i][j];
+        const jP = (j - 1 + radial) % radial, jN = (j + 1) % radial;
+        const tY = [rings[iN][j][0]-rings[iP][j][0], rings[iN][j][1]-rings[iP][j][1], rings[iN][j][2]-rings[iP][j][2]];
+        const tR = [rings[i][jN][0]-rings[i][jP][0], rings[i][jN][1]-rings[i][jP][1], rings[i][jN][2]-rings[i][jP][2]];
+        // tY × tR 指向径向外侧
+        let nx = tY[1]*tR[2] - tY[2]*tR[1];
+        let ny = tY[2]*tR[0] - tY[0]*tR[2];
+        let nz = tY[0]*tR[1] - tY[1]*tR[0];
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        P.push(p[0], p[1], p[2]);
+        N.push(nx/nl, ny/nl, nz/nl);
+      }
     }
+    for (let i = 0; i < segs; i++) {
+      for (let j = 0; j < radial; j++) {
+        const jn = (j + 1) % radial;
+        const a = base + i*radial + j, b = base + (i+1)*radial + j;
+        const c = base + (i+1)*radial + jn, d = base + i*radial + jn;
+        I.push(a, b, c, a, c, d);
+      }
+    }
+
     const baseC = [0, -0.5, bendZ*(-0.35)], tipC = [0, 0.5, bendZ*0.65];
     for (let j = 0; j < radial; j++) {
       const jn = (j + 1) % radial;
       pushTri(P, N, I, baseC, rings[0][j], rings[0][jn]);
       pushTri(P, N, I, tipC, rings[segs][jn], rings[segs][j]);
     }
-    return buildMeshData(P,N,I);
+    return buildMeshData(P, N, I);
   }
 
   // 2f. 饱满曲面弧形巨螯护手壳（带内凹机械开口与外凸饱满曲线）
@@ -1012,7 +1102,7 @@
       gl_Position = uVP * wp;
     }`;
 
-  // 含程序化机甲装甲刻线槽 + 金属拉丝 + 边缘锐利高光 + 双清漆反射的高反差 PBR 着色器
+  // 物理写实工作室 PBR 着色器（零光污染、零泛光雾气、严格能量守恒：拉丝冷钢 / 镜面镀铬 / 喷砂枪灰 / 哑光橡胶 / 汽车金属漆）
   const MAIN_FS = `#version 300 es
     precision highp float;
     in vec3 vLocalPos;
@@ -1031,16 +1121,23 @@
     uniform int uHighlight;
     uniform int uKeepAccent;
     uniform int uPanelLines;
+    uniform int uBrushed;
     uniform sampler2D uShadowMap;
     uniform vec3 uLightDir;
 
     out vec4 outColor;
     const float PI = 3.14159265;
 
+    float hash31(vec3 p) {
+      p = fract(p * 0.1031);
+      p += dot(p, p.yzx + 33.33);
+      return fract((p.x + p.y) * p.z);
+    }
+
     float sampleShadow(vec4 lp, vec3 N, vec3 L) {
       vec3 proj = lp.xyz / lp.w * 0.5 + 0.5;
       if (proj.z > 0.999 || proj.x < 0.0 || proj.x > 1.0 || proj.y < 0.0 || proj.y > 1.0) return 1.0;
-      float bias = max(0.0015 * (1.0 - max(dot(N, L), 0.0)), 0.00038);
+      float bias = max(0.0014 * (1.0 - max(dot(N, L), 0.0)), 0.00035);
       float texel = 1.0 / 2048.0;
       float s = 0.0;
       for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) {
@@ -1050,52 +1147,137 @@
       return s / 9.0;
     }
 
-    vec3 studioEnv(vec3 R, float rough, int mode) {
-      float up = clamp(R.y * 0.5 + 0.5, 0.0, 1.0);
+    // 真实摄影棚环境反射贴图（严格控制曝光范围 0.05..1.45，靠明暗反差塑造真实钢铁/镀铬质感，绝不过曝发光！）
+    vec3 samplePhysicalEnv(vec3 R, float rough, int mode) {
+      float up = R.y;
+      float az = atan(R.z, R.x);
+      float blur = mix(0.018, 0.42, rough * rough);
+
       if (mode == 2) {
-        vec3 sky = mix(vec3(0.66, 0.72, 0.78), vec3(0.42, 0.52, 0.64), up);
-        vec3 gnd = vec3(0.38, 0.35, 0.31);
-        float sunB = pow(max(dot(R, normalize(vec3(0.55, 0.78, 0.42))), 0.0), mix(42.0, 3.0, rough));
-        return mix(gnd, sky, smoothstep(0.42, 0.58, up)) + vec3(1.0, 0.96, 0.88) * sunB * 0.75;
+        vec3 sky = mix(vec3(0.62, 0.68, 0.76), vec3(0.28, 0.42, 0.62), clamp(up, 0.0, 1.0));
+        vec3 gnd = vec3(0.26, 0.23, 0.19);
+        float hor = smoothstep(-0.08 - blur, 0.08 + blur, up);
+        float sunD = smoothstep(0.94 - blur * 0.5, 0.995, dot(R, normalize(vec3(-0.42, 0.85, 0.45))));
+        return mix(gnd, sky, hor) + vec3(1.45, 1.35, 1.15) * sunD * (1.0 - rough * 0.7);
       }
-      // 极高反差商业棚拍灯箱反射（深黑暗区衬托锐利纯白灯带，让紫晶和镀铬宛如真实金属雕塑！）
-      vec3 darkBand = vec3(0.10, 0.09, 0.14);
-      vec3 topBox   = vec3(0.96, 0.95, 1.00);
-      vec3 bounce   = vec3(0.36, 0.34, 0.42);
-      vec3 base = mix(bounce, mix(darkBand, topBox, smoothstep(0.52, 0.94, up)), smoothstep(0.24, 0.58, up));
-      float s1 = pow(max(dot(R, normalize(vec3(-0.35, 0.88, 0.34))), 0.0), mix(110.0, 6.0, rough));
-      float s2 = pow(max(dot(R, normalize(vec3( 0.74, 0.46, 0.48))), 0.0), mix(72.0, 5.0, rough));
-      float s3 = pow(max(dot(R, normalize(vec3(-0.22, 0.35,-0.91))), 0.0), mix(48.0, 4.0, rough));
-      return base + vec3(1.0, 0.99, 1.0) * s1 * 1.65 + vec3(0.84, 0.62, 1.0) * s2 * 0.95 + vec3(0.88, 0.92, 1.0) * s3 * 0.60;
+
+      // 物理摄影棚：中性浅灰桌面反射 + 深灰暗调棚壁（金属冷钢在暗壁与白灯箱交界处自然呈现钢铁冷光！）
+      float horizon = smoothstep(-0.04 - blur, 0.06 + blur, up);
+      vec3 tableRefl = mix(vec3(0.42, 0.42, 0.44), vec3(0.16, 0.16, 0.18), clamp(-up * 1.5, 0.0, 1.0));
+      vec3 wallRefl  = mix(vec3(0.06, 0.065, 0.08), vec3(0.24, 0.25, 0.28), smoothstep(0.10, 0.85, up));
+      vec3 env = mix(tableRefl, wallRefl, horizon);
+
+      // 1) 顶部主柔光灯箱（干净纯白，不刺眼）
+      float topBox = smoothstep(0.56 - blur, 0.74 + blur * 0.3, up) *
+                     (1.0 - smoothstep(0.42, 0.82 + blur, abs(R.z))) *
+                     (1.0 - smoothstep(0.52, 0.92 + blur, abs(R.x)));
+      env += vec3(1.25, 1.26, 1.28) * topBox * (1.0 - rough * 0.48);
+
+      // 2) 左前方竖条硬光反射带（在冷钢弯爪、镀铬杆上切出锋利的金属高光线！）
+      float stripL = smoothstep(0.82 - blur * 0.7, 0.95, dot(R, normalize(vec3(-0.58, 0.48, 0.66))));
+      env += vec3(1.40, 1.42, 1.46) * stripL * (1.0 - rough * 0.52);
+
+      // 3) 右侧冷灰反光板（克制补亮金属侧面，不抢主影）
+      float stripR = smoothstep(0.76 - blur * 0.7, 0.93, dot(R, normalize(vec3(0.76, 0.36, 0.52))));
+      env += vec3(0.85, 0.88, 0.94) * stripR * (1.0 - rough * 0.52);
+
+      // 4) 后上方窄轮廓反光条
+      float stripB = smoothstep(0.80 - blur * 0.7, 0.94, dot(R, normalize(vec3(0.20, 0.44, -0.88))));
+      env += vec3(0.72, 0.74, 0.80) * stripB * (1.0 - rough * 0.55);
+
+      // 5) 极窄地平线反光带（给弧面钢爪与轴承环提供真实金属折光渐变）
+      float horBand = smoothstep(0.05 + blur * 0.45, 0.0, abs(up - 0.16)) *
+                      smoothstep(0.0, 0.7, sin(az * 2.0 + 0.8));
+      env += vec3(0.58, 0.60, 0.64) * horBand * (1.0 - rough * 0.60);
+
+      return env;
+    }
+
+    // 能量守恒 Cook-Torrance GGX + 克制清漆高光
+    vec3 evalLight(vec3 N, vec3 V, vec3 L, vec3 lightCol, vec3 baseAlbedo, float metallic, float rough, float clearcoat, float grooveMask) {
+      float NdotL = max(dot(N, L), 0.0);
+      if (NdotL <= 0.0001) return vec3(0.0);
+      vec3 H = normalize(V + L);
+      float NdotV = max(dot(N, V), 0.001);
+      float NdotH = max(dot(N, H), 0.0);
+      float HdotV = max(dot(H, V), 0.0);
+
+      float a = rough * rough, a2 = a * a;
+      vec3 F0 = mix(vec3(0.04), baseAlbedo, metallic);
+      vec3 F = F0 + (1.0 - F0) * pow(1.0 - HdotV, 5.0);
+      float dDen = NdotH * NdotH * (a2 - 1.0) + 1.0;
+      float D = a2 / (PI * dDen * dDen + 0.0001);
+      float k = (rough + 1.0) * (rough + 1.0) / 8.0;
+      float G = (NdotV / (NdotV * (1.0 - k) + k)) * (NdotL / (NdotL * (1.0 - k) + k));
+      vec3 spec = (D * G * F) / (4.0 * NdotV * NdotL + 0.001);
+      vec3 kD = (1.0 - F) * (1.0 - metallic);
+
+      vec3 ccSpec = vec3(0.0);
+      if (clearcoat > 0.02) {
+        float ccA = 0.09 * 0.09;
+        float ccDen = NdotH * NdotH * (ccA - 1.0) + 1.0;
+        float ccD = ccA / (PI * ccDen * ccDen + 0.0001);
+        float ccF = 0.04 + 0.96 * pow(1.0 - HdotV, 5.0);
+        ccSpec = vec3(ccD * ccF * 0.26 * clearcoat * grooveMask);
+      }
+      return (kD * baseAlbedo / PI + spec + ccSpec) * lightCol * NdotL;
+    }
+
+    // Khronos PBR Neutral 色调映射：忠实还原真实金属漆色相与冷钢高光，绝不发灰偏色！
+    vec3 pbrNeutralToneMap(vec3 color) {
+      const float startCompression = 0.8 - 0.04;
+      const float desaturation = 0.15;
+      float x = min(color.r, min(color.g, color.b));
+      float offset = x < 0.08 ? x - 6.25 * x * x : 0.04;
+      color -= offset;
+      float peak = max(color.r, max(color.g, color.b));
+      if (peak < startCompression) return color;
+      float d = 1.0 - startCompression;
+      float newPeak = 1.0 - d * d / (peak + d - startCompression);
+      color *= newPeak / peak;
+      float g = 1.0 - 1.0 / (desaturation * (peak - newPeak) + 1.0);
+      return mix(color, vec3(newPeak), g);
     }
 
     void main() {
       vec3 N = normalize(vNormal);
       vec3 V = normalize(uCamPos - vWorldPos);
-      vec3 L = normalize(uLightDir);
-      vec3 H = normalize(V + L);
+      vec3 L1 = normalize(uLightDir);
 
-      // 程序化精密机甲分缝刻线（在所有紫色机甲板表面生成精细凹缝 + 边沿高光！）
+      // 1) 真实雕刻感机甲分缝刻线（仅物理压暗凹槽 + 细微边缘法线折转，绝不自发光！）
       float panelGroove = 0.0;
-      float panelRim = 0.0;
       if (uPanelLines == 1) {
         vec3 p = vLocalPos;
         float gx = abs(fract(p.x * 3.0 + 0.5) - 0.5);
         float gy = abs(fract(p.y * 3.5 + 0.5) - 0.5);
-        float gz = abs(fract(p.z * 3.0 + 0.5) - 0.5);
-        float lineA = 1.0 - smoothstep(0.012, 0.032, min(gx, gy));
-        float lineB = 1.0 - smoothstep(0.010, 0.026, abs(abs(p.x) - 0.24));
-        panelGroove = clamp(max(lineA * 0.65, lineB * 0.85), 0.0, 1.0);
-        panelRim = clamp((1.0 - smoothstep(0.032, 0.056, min(gx, gy))) - lineA, 0.0, 1.0);
+        float lA = 1.0 - smoothstep(0.010, 0.026, min(gx, gy));
+        float lB = 1.0 - smoothstep(0.008, 0.022, abs(abs(p.x) - 0.24));
+        panelGroove = clamp(max(lA * 0.60, lB * 0.85), 0.0, 1.0);
+        vec3 gGrad = dFdx(panelGroove) * dFdx(vWorldPos) + dFdy(panelGroove) * dFdy(vWorldPos);
+        N = normalize(N - clamp(gGrad * 12.0, vec3(-0.26), vec3(0.26)));
       }
 
-      float grain = sin(vWorldPos.x * 260.0 + vWorldPos.z * 140.0) * 0.014;
-      vec3 baseAlbedo = clamp(uAlbedo + grain * (0.25 + uMetallic * 0.6), 0.0, 1.0);
-      baseAlbedo *= (1.0 - panelGroove * 0.68);
-      if (uHighlight == 1) baseAlbedo = mix(baseAlbedo, vec3(0.28, 0.76, 1.0), 0.44);
-      if (uHighlight == 2) baseAlbedo = mix(baseAlbedo, vec3(0.98, 0.60, 0.16), 0.52);
+      // 2) 拉丝锻钢 / 机加工金属表面微纹理（距离自适应抗锯齿，远看顺滑、近看呈现真实冷铁拉丝质感！）
+      float brushNoise = 0.0;
+      float metalFlake = 0.0;
+      if (uBrushed == 1) {
+        float brushFade = 1.0 - smoothstep(0.014, 0.065, length(fwidth(vLocalPos)));
+        float streak = sin(vLocalPos.x * 240.0 + vLocalPos.z * 240.0) * 0.55 +
+                       sin(vLocalPos.x * 540.0 - vLocalPos.z * 410.0 + vLocalPos.y * 22.0) * 0.45;
+        brushNoise = streak * 0.055 * brushFade;
+        vec3 bDir = normalize(cross(N, vec3(0.0, 1.0, 0.12)) + vec3(0.001));
+        N = normalize(N + bDir * streak * 0.024 * brushFade);
+      } else if (uPanelLines == 1 && uMetallic > 0.45) {
+        float flakeFade = 1.0 - smoothstep(0.0015, 0.0055, length(fwidth(vWorldPos)));
+        metalFlake = (hash31(floor(vWorldPos * 460.0)) - 0.5) * 0.032 * flakeFade;
+      }
 
-      float shadow = sampleShadow(vLightPos, N, L);
+      vec3 baseAlbedo = clamp(uAlbedo + brushNoise * 0.35 + metalFlake * 0.4, 0.0, 1.0);
+      baseAlbedo *= (1.0 - panelGroove * 0.72);
+      if (uHighlight == 1) baseAlbedo = mix(baseAlbedo, vec3(0.24, 0.68, 0.94), 0.38);
+      if (uHighlight == 2) baseAlbedo = mix(baseAlbedo, vec3(0.92, 0.55, 0.14), 0.45);
+
+      float shadow = sampleShadow(vLightPos, N, L1);
 
       // 工程墨线 CAD 模式
       if (uShadeMode == 1) {
@@ -1104,69 +1286,56 @@
         float ink = clamp(smoothstep(0.14, 0.42, normalEdge) + silEdge * 0.86 + panelGroove * 0.55, 0.0, 1.0);
         vec3 paper = vec3(0.958, 0.950, 0.930);
         vec3 fill = (uKeepAccent == 1 || uHighlight > 0)
-          ? mix(paper, baseAlbedo, 0.80)
-          : mix(paper, vec3(0.86, 0.85, 0.82), (1.0 - max(dot(N, L), 0.0)) * 0.44 + (1.0 - shadow) * 0.25);
-        vec3 col = mix(fill, vec3(0.08, 0.09, 0.12), ink) + uEmissive * 0.65;
+          ? mix(paper, baseAlbedo, 0.76)
+          : mix(paper, vec3(0.86, 0.85, 0.82), (1.0 - max(dot(N, L1), 0.0)) * 0.44 + (1.0 - shadow) * 0.25);
+        vec3 col = mix(fill, vec3(0.08, 0.09, 0.12), ink) + uEmissive * 0.35;
         outColor = vec4(col, uAlpha < 0.99 ? max(uAlpha, ink * 0.65) : 1.0);
         return;
       }
 
-      // COOK-TORRANCE 双清漆高反差 PBR
-      float rough = clamp(uRoughness + panelGroove * 0.35, 0.06, 0.92);
-      float a = rough * rough, a2 = a * a;
-      float NdotL = max(dot(N, L), 0.0);
+      // 3) 物理底部阴影遮蔽 AO（机身下方更沉稳，有真实物理重量感）
+      float groundAO = smoothstep(-0.04, 0.34, vWorldPos.y) * 0.34 + 0.66;
+      float rough = clamp(uRoughness + panelGroove * 0.32 + abs(brushNoise) * 0.55, 0.06, 0.92);
+      float gMask = 1.0 - panelGroove * 0.85;
+
+      // 4) 写实三点摄影棚布光（1主软光 + 1克制侧补光 + 1精细轮廓光，严格能量守恒不过曝！）
+      vec3 L2 = normalize(vec3( 0.78, 0.38, 0.48));
+      vec3 L3 = normalize(vec3(-0.24, 0.50,-0.83));
+      vec3 direct1 = evalLight(N, V, L1, vec3(1.42, 1.40, 1.38), baseAlbedo, uMetallic, rough, uClearcoat, gMask) * (0.16 + 0.84 * shadow);
+      vec3 direct2 = evalLight(N, V, L2, vec3(0.42, 0.45, 0.52), baseAlbedo, uMetallic, rough, uClearcoat, gMask);
+      vec3 direct3 = evalLight(N, V, L3, vec3(0.55, 0.56, 0.62), baseAlbedo, uMetallic, rough, uClearcoat, gMask);
+
+      // 5) 物理环境镜像反射（决定钢铁、镀铬与真实漆面的核心！）
       float NdotV = max(dot(N, V), 0.001);
-      float NdotH = max(dot(N, H), 0.0);
-      float HdotV = max(dot(H, V), 0.0);
-
-      vec3 F0 = mix(vec3(0.04), baseAlbedo, uMetallic);
-      vec3 F = F0 + (1.0 - F0) * pow(1.0 - HdotV, 5.0);
-      float dDen = NdotH * NdotH * (a2 - 1.0) + 1.0;
-      float D = a2 / (PI * dDen * dDen + 0.0001);
-      float k = (rough + 1.0) * (rough + 1.0) / 8.0;
-      float G = (NdotV / (NdotV*(1.0-k)+k)) * (NdotL / (NdotL*(1.0-k)+k));
-      vec3 spec = (D * G * F) / (4.0 * NdotV * NdotL + 0.001);
-      vec3 kD = (1.0 - F) * (1.0 - uMetallic);
-
-      vec3 ccSpec = vec3(0.0);
-      if (uClearcoat > 0.05) {
-        float ccA = 0.075 * 0.075;
-        float ccDen = NdotH * NdotH * (ccA - 1.0) + 1.0;
-        float ccD = ccA / (PI * ccDen * ccDen + 0.0001);
-        float ccF = 0.05 + 0.95 * pow(1.0 - HdotV, 5.0);
-        ccSpec = vec3(ccD * ccF * 0.38 * uClearcoat * (1.0 - panelGroove));
-      }
-
-      vec3 direct = (kD * baseAlbedo / PI + spec + ccSpec) * vec3(1.42, 1.40, 1.38) * NdotL * (0.24 + 0.76 * shadow);
-
-      vec3 L2 = normalize(vec3( 0.72, 0.42, 0.56));
-      vec3 L3 = normalize(vec3(-0.35, 0.32,-0.88));
-      vec3 fill = kD * baseAlbedo * (vec3(0.45, 0.40, 0.58) * max(dot(N, L2), 0.0) * 0.42 + vec3(0.42, 0.45, 0.52) * max(dot(N, L3), 0.0) * 0.30);
-
       vec3 R = reflect(-V, N);
-      vec3 env = studioEnv(R, rough, uShadeMode);
-      vec3 Fenv = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 4.0);
-      vec3 hemi = mix(vec3(0.11, 0.10, 0.15), vec3(0.36, 0.34, 0.44), N.y * 0.5 + 0.5);
-      vec3 ambient = kD * baseAlbedo * hemi * (0.30 + 0.38 * shadow) + env * Fenv * (0.45 + 0.70 * uMetallic);
-      if (uClearcoat > 0.05) {
-        vec3 ccEnv = studioEnv(R, 0.065, uShadeMode);
-        float ccFres = 0.04 + 0.96 * pow(1.0 - NdotV, 4.0);
-        ambient += ccEnv * ccFres * 0.68 * uClearcoat * (1.0 - panelGroove * 0.7);
+      vec3 envSpec = samplePhysicalEnv(R, rough, uShadeMode);
+      vec3 F0 = mix(vec3(0.04), baseAlbedo, uMetallic);
+      vec3 Fenv = F0 + (max(vec3(1.0 - rough), F0) - F0) * pow(1.0 - NdotV, 5.0);
+      vec3 kDenv = (1.0 - Fenv) * (1.0 - uMetallic);
+      vec3 hemi = mix(vec3(0.12, 0.12, 0.14), vec3(0.38, 0.39, 0.42), N.y * 0.5 + 0.5);
+
+      vec3 ibl = kDenv * baseAlbedo * hemi * (0.28 + 0.42 * shadow)
+               + envSpec * Fenv * mix(0.55, 0.95, uMetallic) * (0.48 + 0.52 * shadow);
+
+      if (uClearcoat > 0.02) {
+        vec3 ccEnv = samplePhysicalEnv(R, 0.07, uShadeMode);
+        float ccFres = 0.04 + 0.96 * pow(1.0 - NdotV, 5.0);
+        ibl += ccEnv * ccFres * 0.45 * uClearcoat * gMask;
       }
 
-      // 机械硬边折痕增强 + 刻线边缘微银色反光
+      // 极克制的机加工折痕压暗（让每个螺丝、甲片棱线清晰分明，彻底去掉虚假荧光边缘！）
       float crease = clamp(length(dFdx(N)) + length(dFdy(N)), 0.0, 1.0);
-      vec3 edgeGlint = vec3(0.24, 0.16, 0.36) * smoothstep(0.22, 0.75, crease) * (0.3 + uMetallic * 0.7) + vec3(0.16, 0.12, 0.24) * panelRim;
-      vec3 col = (direct + fill + ambient) * (1.0 - crease * 0.18 - panelGroove * 0.22) + edgeGlint + uEmissive * 1.95;
+      vec3 col = (direct1 + direct2 + direct3 + ibl) * groundAO * (1.0 - crease * 0.14 - panelGroove * 0.18)
+               + uEmissive;
 
       float alpha = uAlpha;
       if (uAlpha < 0.99) {
-        float rim = pow(1.0 - NdotV, 2.0);
-        col = mix(col, vec3(0.64, 0.34, 1.0), rim * 0.62);
-        alpha = clamp(uAlpha + rim * 0.48, 0.14, 0.78);
+        float rim = pow(1.0 - NdotV, 2.2);
+        col = mix(col, vec3(0.55, 0.45, 0.78), rim * 0.45);
+        alpha = clamp(uAlpha + rim * 0.42, 0.14, 0.74);
       }
 
-      col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+      col = pbrNeutralToneMap(max(col, vec3(0.0)));
       col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
       outColor = vec4(col, alpha);
     }`;
@@ -1232,9 +1401,9 @@
         col = mix(col, ringCol, rings * 0.35 * fade);
       }
 
-      // 柔和地面接触阴影 + 机身下方轻微环境遮蔽晕影
-      float shStrength = (uShadeMode == 1) ? 0.14 : (uShadeMode == 2 ? 0.38 : 0.26);
-      float softAO = exp(-dot(vLocal.xz, vLocal.xz) * 1.45) * 0.08;
+      // 真实自然接触阴影 + 机身下方柔和环境遮蔽
+      float shStrength = (uShadeMode == 1) ? 0.14 : (uShadeMode == 2 ? 0.40 : 0.28);
+      float softAO = exp(-dot(vLocal.xz, vLocal.xz) * 1.45) * 0.09;
       col *= mix(1.0 - shStrength, 1.0, shadow) * (1.0 - softAO);
 
       vec3 horizon = (uShadeMode == 2) ? vec3(0.75, 0.80, 0.84) : bgCol;
@@ -1274,6 +1443,7 @@
     mHighlight: gl.getUniformLocation(progMain, 'uHighlight'),
     mKeepAccent: gl.getUniformLocation(progMain, 'uKeepAccent'),
     mPanelLines: gl.getUniformLocation(progMain, 'uPanelLines'),
+    mBrushed: gl.getUniformLocation(progMain, 'uBrushed'),
     mShadowMap: gl.getUniformLocation(progMain, 'uShadowMap'),
     mLightDir: gl.getUniformLocation(progMain, 'uLightDir'),
 
@@ -1329,9 +1499,9 @@
     tailCowl: uploadMesh(createCurvedCarapace(2.28, 5, 10, 0.17, 0.92, 0.95)),
     visor:    uploadMesh(createCurvedCarapace(2.15, 6, 12, 0.14, 0.42, 1.06)),
     gauntlet: uploadMesh(createGauntletShell(12, 10)),
-    fang:     uploadMesh(createCurvedFang(0.36, 12, 8, true)),
-    stinger:  uploadMesh(createCurvedFang(0.58, 14, 8, true)),
-    talon:    uploadMesh(createCurvedFang(0.24, 10, 8, true)),
+    fang:     uploadMesh(createCurvedFang(0.36, 16, 12, true)),
+    stinger:  uploadMesh(createCurvedFang(0.58, 18, 12, true)),
+    talon:    uploadMesh(createCurvedFang(0.24, 14, 12, true)),
     torus:    uploadMesh(createTorus(0.39, 0.11, 16, 8)),
     armor:    uploadMesh(createChamferBox(0.15)),
     box:      uploadMesh(createChamferBox(0.06)),
@@ -1372,33 +1542,79 @@
   }
 
   // =========================================================================
-  // 4. 材质系统（深度高反差皇家紫晶烤漆 + 暗枪钢 + 高亮镀铬 + 霓虹紫核）
+  // 4. 真实物理材质与 7 款写实机甲涂装（外甲零自发光 + 真实裸钢/镜面铬/喷砂枪灰/哑光橡胶）
   // =========================================================================
+  const PAINT_SCHEMES = {
+    amethyst: {
+      name: '紫晶烤漆', badgeBg: '#5B21B6', accentHex: '#7C3AED', springCopper: false,
+      primary:   { albedo: [0.30, 0.08, 0.58], metallic: 0.68, roughness: 0.28, clearcoat: 0.42, emissive: [0,0,0] },
+      secondary: { albedo: [0.18, 0.05, 0.36], metallic: 0.72, roughness: 0.34, clearcoat: 0.30, emissive: [0,0,0] },
+      neon:      { albedo: [0.68, 0.34, 0.92], emissive: [0.22,0.08,0.34] },
+      visor:     { albedo: [0.85, 0.62, 0.98], emissive: [0.58,0.28,0.78] },
+    },
+    obsidian: {
+      name: '曜石黑漆', badgeBg: '#18181B', accentHex: '#DC2626', springCopper: true,
+      primary:   { albedo: [0.065, 0.068, 0.082], metallic: 0.58, roughness: 0.24, clearcoat: 0.48, emissive: [0,0,0] },
+      secondary: { albedo: [0.038, 0.040, 0.048], metallic: 0.68, roughness: 0.34, clearcoat: 0.25, emissive: [0,0,0] },
+      neon:      { albedo: [0.78, 0.14, 0.12], emissive: [0.34,0.05,0.04] },
+      visor:     { albedo: [0.95, 0.30, 0.18], emissive: [0.72,0.14,0.08] },
+    },
+    crimson: {
+      name: '电镀绯红', badgeBg: '#991B1B', accentHex: '#DC2626', springCopper: true,
+      primary:   { albedo: [0.54, 0.06, 0.08], metallic: 0.70, roughness: 0.26, clearcoat: 0.44, emissive: [0,0,0] },
+      secondary: { albedo: [0.28, 0.035, 0.045], metallic: 0.75, roughness: 0.34, clearcoat: 0.28, emissive: [0,0,0] },
+      neon:      { albedo: [0.88, 0.56, 0.14], emissive: [0.28,0.16,0.03] },
+      visor:     { albedo: [0.98, 0.78, 0.36], emissive: [0.68,0.44,0.12] },
+    },
+    titanium: {
+      name: '航空钛银', badgeBg: '#334155', accentHex: '#0284C7', springCopper: false,
+      primary:   { albedo: [0.68, 0.71, 0.76], metallic: 0.86, roughness: 0.26, clearcoat: 0.20, emissive: [0,0,0] },
+      secondary: { albedo: [0.38, 0.41, 0.46], metallic: 0.88, roughness: 0.32, clearcoat: 0.12, emissive: [0,0,0] },
+      neon:      { albedo: [0.18, 0.64, 0.86], emissive: [0.08,0.28,0.44] },
+      visor:     { albedo: [0.48, 0.86, 0.98], emissive: [0.24,0.62,0.85] },
+    },
+    gold: {
+      name: '黑金战甲', badgeBg: '#92400E', accentHex: '#D97706', springCopper: true,
+      primary:   { albedo: [0.72, 0.50, 0.16], metallic: 0.92, roughness: 0.24, clearcoat: 0.25, emissive: [0,0,0] },
+      secondary: { albedo: [0.10, 0.105, 0.12], metallic: 0.78, roughness: 0.34, clearcoat: 0.20, emissive: [0,0,0] },
+      neon:      { albedo: [0.18, 0.72, 0.78], emissive: [0.08,0.32,0.38] },
+      visor:     { albedo: [0.52, 0.92, 0.96], emissive: [0.25,0.68,0.75] },
+    },
+    cobalt: {
+      name: '深海钴蓝', badgeBg: '#1E3A8A', accentHex: '#2563EB', springCopper: false,
+      primary:   { albedo: [0.07, 0.22, 0.62], metallic: 0.70, roughness: 0.27, clearcoat: 0.40, emissive: [0,0,0] },
+      secondary: { albedo: [0.04, 0.12, 0.36], metallic: 0.76, roughness: 0.34, clearcoat: 0.26, emissive: [0,0,0] },
+      neon:      { albedo: [0.22, 0.72, 0.92], emissive: [0.08,0.32,0.48] },
+      visor:     { albedo: [0.52, 0.88, 1.00], emissive: [0.26,0.65,0.88] },
+    },
+    olive: {
+      name: '军工橄榄绿', badgeBg: '#365314', accentHex: '#4D7C0F', springCopper: true,
+      primary:   { albedo: [0.25, 0.32, 0.21], metallic: 0.18, roughness: 0.54, clearcoat: 0.08, emissive: [0,0,0] },
+      secondary: { albedo: [0.16, 0.21, 0.14], metallic: 0.24, roughness: 0.60, clearcoat: 0.05, emissive: [0,0,0] },
+      neon:      { albedo: [0.20, 0.64, 0.80], emissive: [0.08,0.28,0.38] },
+      visor:     { albedo: [0.36, 0.82, 0.94], emissive: [0.20,0.55,0.72] },
+    },
+  };
+
   function getMaterials() {
-    const isOlive = state.shadeMode === 3 || state.shadeMode === 2;
+    const sc = PAINT_SCHEMES[state.paint] || PAINT_SCHEMES.amethyst;
     return {
-      armorPrimary: isOlive
-        ? { albedo: [0.27, 0.34, 0.23], metallic: 0.24, roughness: 0.48, clearcoat: 0.16, emissive: [0,0,0], isArmor: true, accent: false, panel: true }
-        : { albedo: [0.34, 0.06, 0.72], metallic: 0.82, roughness: 0.16, clearcoat: 1.00, emissive: [0.02,0.0,0.06], isArmor: true, accent: true, panel: true },
-      armorSecondary: isOlive
-        ? { albedo: [0.18, 0.23, 0.16], metallic: 0.30, roughness: 0.54, clearcoat: 0.12, emissive: [0,0,0], isArmor: true, accent: false, panel: true }
-        : { albedo: [0.21, 0.03, 0.48], metallic: 0.86, roughness: 0.20, clearcoat: 0.94, emissive: [0.01,0.0,0.03], isArmor: true, accent: true, panel: true },
-      neonCore: isOlive
-        ? { albedo: [0.22, 0.78, 0.98], metallic: 0.15, roughness: 0.08, clearcoat: 0.80, emissive: [0.25,0.82,1.15], isArmor: false, accent: true, panel: false }
-        : { albedo: [0.92, 0.45, 1.00], metallic: 0.12, roughness: 0.07, clearcoat: 0.85, emissive: [1.35,0.48,1.85], isArmor: false, accent: true, panel: false },
-      visorGlow: isOlive
-        ? { albedo: [0.32, 0.88, 1.00], metallic: 0.10, roughness: 0.06, clearcoat: 0.90, emissive: [0.40,1.05,1.45], isArmor: false, accent: true, panel: false }
-        : { albedo: [0.98, 0.82, 1.00], metallic: 0.08, roughness: 0.05, clearcoat: 0.90, emissive: [1.95,1.15,2.35], isArmor: false, accent: true, panel: false },
-      chrome:   { albedo: [0.80, 0.83, 0.88], metallic: 0.97, roughness: 0.12, clearcoat: 0.35, emissive: [0,0,0], isArmor: false, accent: false, panel: false },
-      steel:    { albedo: [0.48, 0.51, 0.57], metallic: 0.93, roughness: 0.18, clearcoat: 0.32, emissive: [0,0,0], isArmor: false, accent: false, panel: false },
-      gunmetal: { albedo: [0.08, 0.085, 0.11], metallic: 0.82, roughness: 0.28, clearcoat: 0.18, emissive: [0,0,0], isArmor: false, accent: false, panel: false },
-      anodized: { albedo: [0.045, 0.048, 0.062], metallic: 0.76, roughness: 0.25, clearcoat: 0.20, emissive: [0,0,0], isArmor: false, accent: false, panel: false },
-      rubber:   { albedo: [0.06, 0.06, 0.07], metallic: 0.22, roughness: 0.62, clearcoat: 0.05, emissive: [0,0,0], isArmor: false, accent: false, panel: false },
-      copper:   { albedo: [0.82, 0.45, 0.18], metallic: 0.90, roughness: 0.22, clearcoat: 0.20, emissive: [0,0,0], isArmor: false, accent: true, panel: false },
-      battery:  { albedo: [0.22, 0.56, 0.38], metallic: 0.36, roughness: 0.38, clearcoat: 0.10, emissive: [0,0,0], isArmor: false, accent: true, panel: false },
-      vecGreen: { albedo: [0.22, 0.68, 0.34], metallic: 0.10, roughness: 0.45, clearcoat: 0.00, emissive: [0.05,0.16,0.06], isArmor: false, accent: true, panel: false },
-      vecCyan:  { albedo: [0.46, 0.32, 0.92], metallic: 0.10, roughness: 0.45, clearcoat: 0.00, emissive: [0.12,0.08,0.28], isArmor: false, accent: true, panel: false },
-      vecAmber: { albedo: [0.90, 0.52, 0.14], metallic: 0.10, roughness: 0.45, clearcoat: 0.00, emissive: [0.16,0.08,0.02], isArmor: false, accent: true, panel: false },
+      armorPrimary:   { ...sc.primary,   isArmor: true, accent: true, panel: true, brushed: false },
+      armorSecondary: { ...sc.secondary, isArmor: true, accent: true, panel: true, brushed: false },
+      neonCore:       { albedo: sc.neon.albedo,  metallic: 0.35, roughness: 0.22, clearcoat: 0.30, emissive: sc.neon.emissive,  isArmor: false, accent: true, panel: false, brushed: false },
+      visorGlow:      { albedo: sc.visor.albedo, metallic: 0.15, roughness: 0.12, clearcoat: 0.45, emissive: sc.visor.emissive, isArmor: false, accent: true, panel: false, brushed: false },
+      springCopper:   sc.springCopper,
+      // 真实物理裸金属参数（clearcoat=0！绝不加虚假塑料亮膜，完全靠真实金属折射率与拉丝高光呈现冷铁质感！）
+      chrome:   { albedo: [0.76, 0.78, 0.82], metallic: 1.00, roughness: 0.09, clearcoat: 0.00, emissive: [0,0,0], isArmor: false, accent: false, panel: false, brushed: false },
+      steel:    { albedo: [0.60, 0.63, 0.68], metallic: 1.00, roughness: 0.22, clearcoat: 0.00, emissive: [0,0,0], isArmor: false, accent: false, panel: false, brushed: true },
+      gunmetal: { albedo: [0.20, 0.21, 0.24], metallic: 0.88, roughness: 0.38, clearcoat: 0.00, emissive: [0,0,0], isArmor: false, accent: false, panel: false, brushed: true },
+      anodized: { albedo: [0.10, 0.11, 0.13], metallic: 0.68, roughness: 0.44, clearcoat: 0.00, emissive: [0,0,0], isArmor: false, accent: false, panel: false, brushed: false },
+      rubber:   { albedo: [0.06, 0.065, 0.07], metallic: 0.00, roughness: 0.78, clearcoat: 0.00, emissive: [0,0,0], isArmor: false, accent: false, panel: false, brushed: false },
+      copper:   { albedo: [0.78, 0.44, 0.22], metallic: 1.00, roughness: 0.24, clearcoat: 0.00, emissive: [0,0,0], isArmor: false, accent: true, panel: false, brushed: true },
+      battery:  { albedo: [0.22, 0.52, 0.36], metallic: 0.28, roughness: 0.44, clearcoat: 0.05, emissive: [0,0,0], isArmor: false, accent: true, panel: false, brushed: false },
+      vecGreen: { albedo: [0.22, 0.64, 0.34], metallic: 0.05, roughness: 0.50, clearcoat: 0.00, emissive: [0,0,0], isArmor: false, accent: true, panel: false, brushed: false },
+      vecCyan:  { albedo: [0.38, 0.28, 0.84], metallic: 0.05, roughness: 0.50, clearcoat: 0.00, emissive: [0,0,0], isArmor: false, accent: true, panel: false, brushed: false },
+      vecAmber: { albedo: [0.85, 0.48, 0.14], metallic: 0.05, roughness: 0.50, clearcoat: 0.00, emissive: [0,0,0], isArmor: false, accent: true, panel: false, brushed: false },
     };
   }
 
@@ -1420,6 +1636,7 @@
   const state = {
     viewMode: 'orbit',
     shadeMode: 0,
+    paint: 'amethyst',     // 默认紫晶电镀，右上角可一键切换 7 款涂装
     showDims: false,
     showVectors: false,    // 首屏干净纯白棚拍大图，跌落测试或点按钮即刻显示力学矢量
     xrayArmor: false,
@@ -1435,7 +1652,7 @@
     hoveredPart: null,
     selectedPart: null,
 
-    pose: 'combat',
+    pose: 'walk',          // 默认动作设定为八足行进！
     assaultTimer: -1,
     tailWhip: 108,
     stinger: 30,
@@ -1712,10 +1929,14 @@
       else { state.clawReach=lerp(240,30,(cyc-0.72)/0.28); state.jawOpen=lerp(2,8,(cyc-0.72)/0.28); }
       state.gaitPhase = 0; syncKinematicSliders();
     } else if (state.pose === 'walk') {
-      state.gaitPhase = (state.gaitPhase + stepDt * 155) % 360;
-      state.tailWhip = 98 + Math.sin(t * 2.4) * 6;
-      state.clawReach = 72 + Math.sin(t * 2.4) * 12;
-      state.headYaw = Math.sin(t * 1.2) * 8;
+      // 流畅逼真的八足交替波浪行进：配合机身轻微起伏、双螯警戒微摆与蝎尾平衡随动
+      state.gaitPhase = (state.gaitPhase + stepDt * 175) % 360;
+      const wRad = deg2rad(state.gaitPhase);
+      state.tailWhip = 104 + Math.sin(wRad) * 6;
+      state.stinger = 26 + Math.sin(wRad * 2) * 8;
+      state.clawReach = 62 + Math.sin(wRad) * 14;
+      state.jawOpen = 32 + Math.sin(wRad * 2) * 7;
+      state.headYaw = Math.sin(wRad * 0.5) * 9;
       syncKinematicSliders();
     } else if (state.pose === 'crouch') {
       state.stancePct = 6; state.tailWhip = 40; state.stinger = 0; state.clawReach = 18; state.jawOpen = 10; state.louvers = 4; state.gaitPhase = 0; syncKinematicSliders();
@@ -1759,9 +1980,11 @@
     p.spearVelMs = lerp(p.spearVelMs, tailDegRate * 0.022, 0.25);
     sfx.updateServo(clamp(tailDegRate / 260 + Math.abs(p.vy)*0.4 + (state.pose==='walk'?0.35:0), 0, 1));
 
-    const baseRideY = lerp(0.145, 0.34, state.stancePct / 100);
+    const walkBob = state.pose === 'walk' && state.phys.yOff <= 0.04 ? Math.sin(deg2rad(state.gaitPhase * 2)) * 0.011 : 0;
+    const walkRoll = state.pose === 'walk' && state.phys.yOff <= 0.04 ? Math.sin(deg2rad(state.gaitPhase)) * 0.022 : 0;
+    const baseRideY = lerp(0.145, 0.34, state.stancePct / 100) + walkBob;
     const bodyY = baseRideY + p.yOff + groundHeightAt(p.xOff, p.zOff);
-    const bodyMat = M4.trs(p.xOff, bodyY, p.zOff, p.roll, 0, p.pitch, 1, 1, 1);
+    const bodyMat = M4.trs(p.xOff, bodyY, p.zOff, p.roll + walkRoll, 0, p.pitch, 1, 1, 1);
 
     const tail = computeTail3D(bodyMat, state.tailWhip, state.stinger);
     const clawL = computeClaw3D(bodyMat, -1, state.clawReach, state.jawOpen, state.clawSplay);
@@ -2153,7 +2376,7 @@
       const dA = [leg.coxaEnd[0], leg.coxaEnd[1]-0.042, leg.coxaEnd[2]];
       const dB = [lerp(leg.coxaEnd[0],leg.knee[0],0.68), lerp(leg.coxaEnd[1],leg.knee[1],0.68)-0.026, lerp(leg.coxaEnd[2],leg.knee[2],0.68)];
       addHydraulic(MAT, dA, dB, 0.012, 'legs');
-      addPart('spring', state.shadeMode === 3 ? MAT.copper : MAT.chrome, M4.fromSegment(dA, dB, 0.032, 0.032), 'legs', 3, [0,-0.4,s], 0.20, 0.06);
+      addPart('spring', MAT.springCopper ? MAT.copper : MAT.chrome, M4.fromSegment(dA, dB, 0.032, 0.032), 'legs', 3, [0,-0.4,s], 0.20, 0.06);
 
       // 4) 护膝翻甲（斜盖在膝关节外上侧的尖锐紫晶机甲护膝！）
       addPart('shield', MAT.armorPrimary, M4.fromSegOffset(leg.knee, leg.midShin, 0, 0.06, -0.036, 0.082, 0.095, 0.060), 'legs', 0, [0,0.6,s], 0.28, 0);
@@ -2276,6 +2499,7 @@
         gl.uniform1i(U.mHighlight, hl);
         gl.uniform1i(U.mKeepAccent, m.accent ? 1 : 0);
         gl.uniform1i(U.mPanelLines, m.panel ? 1 : 0);
+        gl.uniform1i(U.mBrushed, m.brushed ? 1 : 0);
         gl.bindVertexArray(it.mesh.vao);
         gl.drawElements(gl.TRIANGLES, it.mesh.count, gl.UNSIGNED_SHORT, 0);
       }
@@ -2310,7 +2534,6 @@
       document.getElementById('scopeCount').textContent = `${curTotal.toLocaleString()} 个独立零件`;
     }
 
-    // 棚拍左上前方主光，打在紫晶曲线上产生通透反光与柔和底影
     const lightDir = [-0.42, 0.94, 0.50];
     const ldLen = Math.hypot(lightDir[0], lightDir[1], lightDir[2]);
     lightDir[0]/=ldLen; lightDir[1]/=ldLen; lightDir[2]/=ldLen;
@@ -2329,7 +2552,8 @@
       gl.bindVertexArray(it.mesh.vao);
       gl.drawElements(gl.TRIANGLES, it.mesh.count, gl.UNSIGNED_SHORT, 0);
     }
-    gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
     const floorMat = M4.trs(0, 0, 0, deg2rad(state.terrainRoll), 0, deg2rad(state.terrainPitch), 1, 1, 1);
     activeCameras = [];
@@ -2356,6 +2580,7 @@
       renderOrtho('B', [-5.0,  0.52,  0.0], [ 0.0,  0.52, 0], [0, 1, 0], 0.86, splitX, splitY, W - splitX, H - splitY);
       renderOrtho('C', [-0.08, 5.5,   0.0], [-0.08, 0.0,  0], [0, 0, -1], 1.10, 0, 0, W, splitY);
     }
+
     render2DHudOverlay(sim, W, H, dpr);
   }
 
@@ -2581,16 +2806,34 @@
     document.getElementById('hudModeTitle').textContent = '3D 自由视角 · 紫晶重装机甲帝王蝎';
   });
 
-  const SHADE_MAP = { studio:[0,'紫晶棚拍 PBR','#5B21B6'], hlr:[1,'工程墨线 CAD','#17191F'], field:[2,'野战地形 PBR','#3F6212'], olive:[3,'军工绿甲 PBR','#365314'] };
+  const SHADE_MAP = { studio:[0,'棚拍 PBR'], hlr:[1,'工程墨线 CAD'], field:[2,'野战地形 PBR'] };
+  function refreshPaintHud() {
+    const sc = PAINT_SCHEMES[state.paint] || PAINT_SCHEMES.amethyst;
+    const [modeId, modeName] = state.shadeMode === 1 ? [1,'工程墨线 CAD'] : state.shadeMode === 2 ? [2,'野战地形 PBR'] : [0,'棚拍 PBR'];
+    const b = document.getElementById('hudShadeBadge');
+    b.textContent = `${sc.name} · ${modeName}`;
+    b.style.background = modeId === 1 ? '#17191F' : sc.badgeBg;
+  }
   document.querySelectorAll('.shade-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const [id, label, bg] = SHADE_MAP[btn.dataset.shade];
+      const [id] = SHADE_MAP[btn.dataset.shade];
       state.shadeMode = id;
-      const b = document.getElementById('hudShadeBadge'); b.textContent = label; b.style.background = bg;
       document.querySelectorAll('.shade-btn').forEach(x => x.classList.remove('active-violet'));
       btn.classList.add('active-violet');
+      refreshPaintHud();
     });
   });
+
+  // 画面右上角 7 款机甲涂装一键变色绑定
+  document.querySelectorAll('.swatch-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.paint = btn.dataset.paint;
+      document.querySelectorAll('.swatch-btn').forEach(x => x.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      refreshPaintHud();
+    });
+  });
+  refreshPaintHud();
 
   const bindToggle = (id, key, activeCls) => {
     const el = document.getElementById(id);
@@ -2713,10 +2956,15 @@
   bindKinSlider('slHeadYaw', 'headYaw'); bindKinSlider('slLouvers', 'louvers');
 
   document.getElementById('btnResetAll').addEventListener('click', () => {
-    state.pose='combat'; state.assaultTimer=-1; state.terrainPitch=0; state.terrainRoll=0; state.gravityG=1.0;
+    state.pose='walk'; state.assaultTimer=-1; state.terrainPitch=0; state.terrainRoll=0; state.gravityG=1.0;
+    state.paint='amethyst';
     state.phys.yOff=0; state.phys.vy=0; state.phys.pitch=0; state.phys.roll=0; state.phys.xOff=0; state.phys.zOff=0;
     state.xrayArmor=false; state.turntable=false; state.slowMo=false; state.showVectors=false; state.showFloorGrid=false; state.showDims=false;
     state.selectedPart=null; state.scope='all'; setExplodePct(0); updateBomCard(null);
+    document.getElementById('poseBadge').textContent='八足行进';
+    document.querySelectorAll('.pose-btn').forEach(b => b.classList.toggle('active-dark', b.dataset.pose==='walk'));
+    document.querySelectorAll('.swatch-btn').forEach(b => b.classList.toggle('is-active', b.dataset.paint==='amethyst'));
+    refreshPaintHud();
     document.getElementById('slTerrPitch').value=0; document.getElementById('valTerrPitch').textContent='0°';
     document.getElementById('slTerrRoll').value=0; document.getElementById('valTerrRoll').textContent='0°';
     ['btnXray','btnSlowMo','btnTurntable','btnVectors','btnFloorGrid','btnDims'].forEach(id => {
