@@ -147,7 +147,7 @@
     .pill-btn.active-green { background: var(--cad-green); color: #FFFFFF; border-color: var(--cad-green); }
     .pill-btn.active-amber { background: var(--cad-amber); color: #FFFFFF; border-color: var(--cad-amber); }
     .pill-btn.btn-flat { border-width: 0; border-radius: 0; }
-    .pill-btn.btn-xs { font-size: 10.5px; padding: 3px 7px; }
+    .pill-btn.btn-xs { font-size: 10px; padding: 2px 5.5px; }
     .pill-btn.btn-compact { font-size: 10.5px; padding: 5px 6px; justify-content: center; }
 
     .cad-panel { background: var(--paper-panel); border: 1px solid var(--paper-line); border-radius: 4px; }
@@ -1458,12 +1458,12 @@
       accelG: 1.0, impactFlash: 0, strikeFlash: 0, prevTailWhip: 108, spearVelMs: 0,
     },
 
-    // 精确复刻参考图黄金构图：头部与双巨螯朝向左下方，八节弯钩紫晶尾在右上方高昂！
+    // 精确复刻参考图黄金构图，并保留四周呼吸留白让双巨螯与八节弯尾完整入画
     cam: {
-      yaw: 2.38, pitch: 0.42, dist: 2.48,
-      tx: -0.04, ty: 0.32, tz: 0.0,
-      tYaw: 2.38, tPitch: 0.42, tDist: 2.48,
-      tTx: -0.04, tTy: 0.32, tTz: 0.0,
+      yaw: 2.34, pitch: 0.44, dist: 2.95,
+      tx: -0.18, ty: 0.34, tz: 0.0,
+      tYaw: 2.34, tPitch: 0.44, tDist: 2.95,
+      tTx: -0.18, tTy: 0.34, tTz: 0.0,
       lerping: false,
     },
     simTime: 0,
@@ -2110,11 +2110,11 @@
       addPart('gauntlet', MAT.armorSecondary, M4.fromSegment(jp, inMid,  0.105, 0.092), 'pincer', 0, [-0.8,0.3,-s*0.4], 0.28, 0);
       addPart('fang',     MAT.steel,  M4.fromSegment(jp, claw.outerTip, 0.088, 0.128, [0, 0.72, -s*0.68]), 'pincer', 1, [-1.0,0.1,s*0.4], 0.26, 0.12);
       addPart('fang',     MAT.chrome, M4.fromSegment(jp, claw.innerTip, 0.070, 0.098, [0, 0.72,  s*0.68]), 'pincer', 1, [-1.0,0.2,-s*0.3], 0.28, 0.11);
-      // 钳刃内缘密集银色机械咬合齿块（完美呼应参考图左螯里的银色内齿群！）
+      // 钳刃内缘锐利金属微锯齿
       for (let t = 0; t < 4; t++) {
-        const f = 0.28 + t * 0.16;
-        addPart('box', MAT.chrome, M4.fromSegOffset(jp, claw.outerTip, -s*0.032, f, 0.018, 0.022, 0.028, 0.022), 'pincer', 3, [-1,0,-s], 0.30, 0);
-        addPart('box', MAT.steel,  M4.fromSegOffset(jp, claw.innerTip,  s*0.028, f, -0.012, 0.020, 0.024, 0.020), 'pincer', 3, [-1,0, s], 0.30, 0);
+        const f = 0.30 + t * 0.14;
+        addPart('cone', MAT.chrome, M4.fromSegOffset(jp, claw.outerTip, -s*0.026, f, 0.012, 0.016, 0.024, 0.016), 'pincer', 3, [-1,0,-s], 0.30, 0);
+        addPart('cone', MAT.steel,  M4.fromSegOffset(jp, claw.innerTip,  s*0.022, f, -0.010, 0.014, 0.020, 0.014), 'pincer', 3, [-1,0, s], 0.30, 0);
       }
     }
 
@@ -2197,7 +2197,7 @@
   // 9. 9 组特写视角与主渲染流程
   // =========================================================================
   const FOCUS_PRESETS = {
-    iso:     { yaw: 2.38, pitch: 0.42, dist: 2.48, tx: -0.04, ty: 0.32, tz: 0.0 },
+    iso:     { yaw: 2.34, pitch: 0.44, dist: 2.95, tx: -0.18, ty: 0.34, tz: 0.0 },
     hero:    { yaw: 2.52, pitch: 0.16, dist: 2.15, tx: -0.08, ty: 0.28, tz: 0.0 },
     tail:    { yaw: 1.65, pitch: 0.28, dist: 1.68, tx:  0.22, ty: 0.65, tz: 0.0 },
     pincer:  { yaw: 2.68, pitch: 0.32, dist: 1.32, tx: -0.68, ty: 0.18, tz: 0.16 },
