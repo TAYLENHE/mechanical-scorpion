@@ -314,7 +314,7 @@
               <span class="inline-block w-2 h-2 rounded-full" style="background: var(--cad-violet);"></span>
               <span id="hudModeTitle">3D 自由视角 · 紫晶重装机甲帝王蝎</span>
             </span>
-            <span id="hudShadeBadge" class="font-mono-cad text-xs10 font-bold px-2 py-1 rounded" style="background: #5B21B6; color: #FFFFFF;">紫晶棚拍 PBR</span>
+            <span id="hudShadeBadge" class="font-mono-cad text-xs10 font-bold px-2 py-1 rounded" style="background: #18181B; color: #FFFFFF;">曜石黑漆 · 棚拍 PBR</span>
             <span id="hudSpeedBadge" class="font-mono-cad text-xs10 font-bold px-2 py-1 rounded" style="background: #141926; color: #C4B5FD;">机身 0.0 m/s · 尾刺 0.0 m/s</span>
           </div>
 
@@ -330,8 +330,8 @@
         <div id="paintDock" class="paint-dock">
           <div class="paint-dock-title">请选择机甲颜色</div>
           <div class="swatch-list">
-            <button data-paint="amethyst" class="swatch-btn is-active" title="紫晶电镀" aria-label="紫晶电镀" style="background: linear-gradient(135deg,#A855F7,#4C1D95);"></button>
-            <button data-paint="obsidian" class="swatch-btn" title="曜石黑漆" aria-label="曜石黑漆" style="background: linear-gradient(135deg,#3F3F46,#09090B);"></button>
+            <button data-paint="obsidian" class="swatch-btn is-active" title="曜石黑漆" aria-label="曜石黑漆" style="background: linear-gradient(135deg,#3F3F46,#09090B);"></button>
+            <button data-paint="amethyst" class="swatch-btn" title="紫晶电镀" aria-label="紫晶电镀" style="background: linear-gradient(135deg,#A855F7,#4C1D95);"></button>
             <button data-paint="crimson"  class="swatch-btn" title="电镀绯红" aria-label="电镀绯红" style="background: linear-gradient(135deg,#EF4444,#7F1D1D);"></button>
             <button data-paint="titanium" class="swatch-btn" title="航空钛银" aria-label="航空钛银" style="background: linear-gradient(135deg,#F8FAFC,#64748B);"></button>
             <button data-paint="gold"     class="swatch-btn" title="黑金战甲" aria-label="黑金战甲" style="background: linear-gradient(135deg,#FBBF24,#78350F);"></button>
@@ -1636,7 +1636,7 @@
   const state = {
     viewMode: 'orbit',
     shadeMode: 0,
-    paint: 'amethyst',     // 默认紫晶电镀，右上角可一键切换 7 款涂装
+    paint: 'obsidian',     // 默认曜石黑漆，右上角可一键切换 7 款涂装
     showDims: false,
     showVectors: false,    // 首屏干净纯白棚拍大图，跌落测试或点按钮即刻显示力学矢量
     xrayArmor: false,
@@ -2957,13 +2957,13 @@
 
   document.getElementById('btnResetAll').addEventListener('click', () => {
     state.pose='walk'; state.assaultTimer=-1; state.terrainPitch=0; state.terrainRoll=0; state.gravityG=1.0;
-    state.paint='amethyst';
+    state.paint='obsidian';
     state.phys.yOff=0; state.phys.vy=0; state.phys.pitch=0; state.phys.roll=0; state.phys.xOff=0; state.phys.zOff=0;
     state.xrayArmor=false; state.turntable=false; state.slowMo=false; state.showVectors=false; state.showFloorGrid=false; state.showDims=false;
     state.selectedPart=null; state.scope='all'; setExplodePct(0); updateBomCard(null);
     document.getElementById('poseBadge').textContent='八足行进';
     document.querySelectorAll('.pose-btn').forEach(b => b.classList.toggle('active-dark', b.dataset.pose==='walk'));
-    document.querySelectorAll('.swatch-btn').forEach(b => b.classList.toggle('is-active', b.dataset.paint==='amethyst'));
+    document.querySelectorAll('.swatch-btn').forEach(b => b.classList.toggle('is-active', b.dataset.paint==='obsidian'));
     refreshPaintHud();
     document.getElementById('slTerrPitch').value=0; document.getElementById('valTerrPitch').textContent='0°';
     document.getElementById('slTerrRoll').value=0; document.getElementById('valTerrRoll').textContent='0°';
